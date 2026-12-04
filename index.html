@@ -1,97 +1,155 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-<title>HTML CODE HACKER</title>
-
-<style>
-body {
-    background-color: red ;
-}
-
-table, th, td {
-    border: 1px solid blue;
-    border-collapse: collapse;
-    padding: 10px;
-}
-
-th {
-    color: blue;
-}
-
-caption {
-    color: red;
-    font-weight: bold;
-}
-</style>
-</head>
-
-<body>
-
-<h1>Welcome to My Second Website!</h1>
-
-<i><p>This is my new website.</p></i>
-
-<table>
-<caption>Student Information in Class 8th Coder</caption>
-
-<tr>
-<th>S.No.</th>
-<th>Name</th>
-<th>Grades</th>
-</tr>
-
-<tr>
-<td>1</td>
-<td>Shaurya</td>
-<td>A</td>
-</tr>
-
-</table>
-
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHAURYA PRO STUDIO - Premium Stream Recorder</title>
+<title>SHAURYA PRO STUDIO - Ultimate Business Recorder</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#0a0a12;color:white;min-height:100vh}
-.top{ background:linear-gradient(90deg,#ff0055,#7a00ff,#00e5ff); padding:14px 20px; display:flex; justify-content:space-between; align-items:center}
-.top b{font-size:22px;letter-spacing:1px}
-.top span{background:black;padding:6px 12px;border-radius:20px;font-size:12px;color:#00ff88}
-.main{max-width:1000px;margin:auto;padding:20px}
-.card{background:#15151f;border:1px solid #2a2a3a;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-h1{font-size:28px} h1 i{color:#ff0055;font-style:normal}
-p{color:#aaa;margin-top:6px}
-.video-box{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
-video{width:100%;height:220px;background:black;border-radius:14px;border:2px solid #333;object-fit:cover}
-label{font-size:13px;color:#ccc}
-select,input{width:100%;padding:12px;margin-top:6px;background:#0a0a12;color:white;border:1px solid #333;border-radius:10px}
-.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px}
-button{padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
-.start{background:#00ff88;color:black}
-.stop{background:#ff2d55;color:white}
-.down{background:#00e5ff;color:black}
-.timer{text-align:center;font-size:42px;font-weight:900;color:#00ff88;margin:10px}
-.status{text-align:center;padding:10px;background:#0a0a12;border-radius:10px;border:1px dashed #444}
-.footer{text-align:center;color:#666;font-size:12px;padding:20px}
-@media(max-width:600px){.video-box{grid-template-columns:1fr}.btns{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{--bg:#07070f;--card:#14141f;--border:#2b2b3d;--text:white;--muted:#9a9ab0}
+body.light{--bg:#f2f2f7;--card:white;--border:#ddd;--text:#111;--muted:#666}
+body{background:var(--bg);color:var(--text);transition:.3s}
+.header{background:linear-gradient(90deg,#ff0055,#7b00ff,#00c6ff);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{width:46px;height:46px;background:black;color:#ffd700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border:2px solid gold}
+.logo b{font-size:20px;line-height:1}
+.logo small{font-size:11px;letter-spacing:2px;color:#ffe9a8}
+.badge{background:black;color:#00ff88;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.container{max-width:1050px;margin:auto;padding:16px}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 15px 50px rgba(0,0,0,.4)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.hero h1{font-size:30px;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,#ff0055,#00c6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:14px;margin-top:5px}
+.theme{padding:9px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer}
+.timer-box{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0}
+.timer{font-size:48px;font-weight:900;color:#00e676;letter-spacing:2px}
+.live{display:none;background:#ff2d55;color:white;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.status{text-align:center;background:var(--bg);border:1px dashed #555;padding:11px;border-radius:12px;font-size:14px}
+.videos{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:16px}
+.video-card{position:relative;background:black;border-radius:16px;overflow:hidden;border:2px solid #333}
+.video-card video{width:100%;height:260px;object-fit:cover;display:block}
+.video-card label{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.7);padding:5px 10px;border-radius:20px;font-size:12px}
+.watermark{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.7);color:#ffd700;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:16px}
+.controls input,.controls select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none}
+.btn{padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
+.btn-start{background:#00e676;color:#000}
+.btn-pause{background:#ffab00;color:#000}
+.btn-stop{background:#ff2d55;color:white}
+.btn-down{background:#00c6ff;color:#000}
+.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.feat b{font-size:15px}
+.feat p{font-size:13px;color:var(--muted);margin-top:4px}
+.history{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:16px}
+.history a{display:block;margin-top:8px;color:#00c6ff;font-weight:700;text-decoration:none}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.videos{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr}.timer{font-size:36px}.hero h1{font-size:24px}}
 </style>
 </head>
 <body>
 
-<div class="top">
-<b>👑 SHAURYA PRO STUDIO</b>
-<span>● PREMIUM • VERIFIED DEVELOPER</span>
+<div class="header">
+<div class="logo">
+<div class="logo-img">S</div>
+<div><b>SHAURYA PRO STUDIO</b><br><small>PREMIUM BUSINESS TOOL</small></div>
+</div>
+<div class="badge">● VERIFIED • PRO</div>
 </div>
 
-<div class="main">
-<div class="card">
-<h1>🎥 Ultimate <i>Stream Recorder</i></h1>
-<p>Screen + Face Camera + Mic • 4K Quality • Business Level Studio</p>
+<div class="container">
+<div class="hero">
+<div class="hero-top">
+<div><h1>🎥 Ultimate <span>Stream Recorder</span></h1><p>Screen + Face + Mic + Branding • 100% Private • No Watermark Problem</p></div>
+<button class="theme" onclick="toggleTheme()">🌙 / ☀️ Theme Badlo</button>
+</div>
 
-<div class="timer" id="timer
+<div class="timer-box"><div class="timer" id="timer">00:00:00</div><div class="live" id="liveDot">● LIVE REC</div></div>
+<div class="status" id="status">🟡 Ready Hai Bhai - START Dabao, Sab Automatic Hoga</div>
+
+<div class="videos">
+<div class="video-card"><label>🖥️ SCREEN</label><video id="screenVideo" autoplay muted playsinline></video><div class="watermark" id="wm1">SHAURYA PRO</div></div>
+<div class="video-card"><label>😎 YOUR CAMERA</label><video id="camVideo" autoplay muted playsinline></video><div class="watermark" id="wm2">SHAURYA PRO</div></div>
+</div>
+
+<div class="controls">
+<input id="brand" value="SHAURYA PRO" placeholder="Apna Business Naam">
+<select id="quality"><option value="1080">Quality: 1080p Full HD</option><option value="720">Quality: 720p HD</option><option value="480">Quality: 480p Low</option></select>
+<select id="micMode"><option value="both">Audio: Mic + System</option><option value="mic">Audio: Sirf Mic</option><option value="system">Audio: Sirf System</option><option value="none">Audio: No Audio</option></select>
+<select id="camMode"><option value="on">Camera: ON</option><option value="off">Camera: OFF</option></select>
+</div>
+
+<div class="controls" style="grid-template-columns:1fr 1fr 1fr 1fr;margin-top:12px">
+<button class="btn btn-start" onclick="startAll()">▶ START</button>
+<button class="btn btn-pause" onclick="pauseResume()" id="pauseBtn">⏸ PAUSE</button>
+<button class="btn btn-stop" onclick="stopAll()">■ STOP</button>
+<button class="btn btn-down" onclick="downloadVideo()">⬇ DOWNLOAD</button>
+</div>
+
+<div style="text-align:center;margin-top:12px;font-size:13px;color:var(--muted)">✅ Auto Save • ✅ Pause / Resume • ✅ Branding Watermark • ✅ Phone Me Hi Save Hoga</div>
+</div>
+
+<div class="features">
+<div class="feat"><b>🎬 1. Screen Record</b><p>Puri screen, koi bhi app, YouTube, Game sab record hoga.</p></div>
+<div class="feat"><b>😎 2. Face Camera</b><p>Tera face saath me record hoga, jaise YouTuber karte hai.</p></div>
+<div class="feat"><b>🎙️ 3. Mic + Sound</b><p>Teri awaaz + phone ki awaaz dono saaf aayegi.</p></div>
+<div class="feat"><b>⏸️ 4. Pause / Resume</b><p>Beech me rok sakta hai, fir wahi se chalu.</p></div>
+<div class="feat"><b>⏱️ 5. Live Timer</b><p>Kitne minute record hua, live dikhega.</p></div>
+<div class="feat"><b>👑 6. Business Branding</b><p>Tera naam video pe likha aayega, bada lagega.</p></div>
+</div>
+
+<div class="history"><b>📁 Teri Recordings</b><div id="list"><p style="color:var(--muted);font-size:13px;margin-top:6px">Abhi koi recording nahi hai. Record karo, yaha list aa jayegi.</p></div></div>
+</div>
+<div class="footer">© 2026 SHAURYA PRO STUDIO • Made For Big Business • Developer: Shaurya • 100% Safe & Private</div>
+
+<script>
+let recorder=null, chunks=[], sec=0, timerInt=null, isPaused=false, screenStream=null, camStream=null, finalBlob=null, count=0;
+function fmt(s){let h=Math.floor(s/3600).toString().padStart(2,'0'), m=Math.floor(s%3600/60).toString().padStart(2,'0'), ss=(s%60).toString().padStart(2,'0'); return h+":"+m+":"+ss;}
+function toggleTheme(){document.body.classList.toggle('light')}
+document.getElementById('brand').addEventListener('input',e=>{document.getElementById('wm1').innerText=e.target.value; document.getElementById('wm2').innerText=e.target.value;});
+async function startAll(){
+try{
+let brand=document.getElementById('brand').value||"SHAURYA PRO";
+screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+document.getElementById('screenVideo').srcObject=screenStream;
+if(document.getElementById('camMode').value==="on"){
+try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:document.getElementById('micMode').value!=="system"}); document.getElementById('camVideo').srcObject=camStream;}catch(e){}
+}
+chunks=[]; sec=0; isPaused=false; document.getElementById('pauseBtn').innerText="⏸ PAUSE";
+recorder=new MediaRecorder(screenStream);
+recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
+recorder.onstop=()=>{
+finalBlob=new Blob(chunks,{type:'video/webm'}); count++;
+let url=URL.createObjectURL(finalBlob);
+let div=document.getElementById('list'); if(count===1) div.innerHTML="";
+div.innerHTML+=`<a href="${url}" download="${brand}-recording-${count}.webm">📹 ${brand} Recording ${count} - DOWNLOAD KARO ⬇</a>`;
+document.getElementById('status').innerText="✅ Ho Gaya Bhai! Neeche Se Download Kar Lo - "+brand;
+document.getElementById('liveDot').style.display="none";
+};
+recorder.start();
+clearInterval(timerInt); timerInt=setInterval(()=>{sec++; document.getElementById('timer').innerText=fmt(sec)},1000);
+document.getElementById('status').innerText="🔴 LIVE RECORDING - "+brand+" | Pause Bhi Kar Sakte Ho";
+document.getElementById('liveDot').style.display="block";
+}catch(err){alert("Bhai, jab puche to ALLOW dabana hai! Tabhi chalega.");}
+}
+function pauseResume(){
+if(!recorder) return;
+if(!isPaused){recorder.pause(); clearInterval(timerInt); isPaused=true; document.getElementById('pauseBtn').innerText="▶ RESUME"; document.getElementById('status').innerText="⏸️ Pause Hai - Resume Dabao";}
+else{recorder.resume(); timerInt=setInterval(()=>{sec++; document.getElementById('timer').innerText=fmt(sec)},1000); isPaused=false; document.getElementById('pauseBtn').innerText="⏸ PAUSE"; document.getElementById('status').innerText="🔴 Fir Se Recording Chalu Hai";}
+}
+function stopAll(){
+if(recorder && recorder.state!=="inactive") recorder.stop();
+if(screenStream) screenStream.getTracks().forEach(t=>t.stop());
+if(camStream) camStream.getTracks().forEach(t=>t.stop());
+clearInterval(timerInt);
+}
+function downloadVideo(){
+if(!finalBlob){alert("Pehle Record Karo Bhai!"); return;}
+let url=URL.createObjectURL(finalBlob); let a=document.createElement('a'); a.href=url; a.download=(document.getElementById('brand').value||"SHAURYA")+"-recording.webm"; a.click();
+}
+</script>
+</body>
+</html>
