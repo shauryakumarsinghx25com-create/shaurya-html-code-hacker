@@ -1,303 +1,53 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Second Website and shaurya coder </title>
+<title>HTML CODE HACKER</title>
 
 <style>
-BODY{background-color:black(255,251,214;}
-TABLE,TH,TD{border:1px solid blue}
-TH{color:blue}
+body {
+    background-color: #fffbd6;
+}
+
+table, th, td {
+    border: 1px solid blue;
+    border-collapse: collapse;
+    padding: 10px;
+}
+
+th {
+    color: blue;
+}
+
+caption {
+    color: red;
+    font-weight: bold;
+}
 </style>
 </head>
+
 <body>
+
 <h1>Welcome to My Second Website!</h1>
- <i><p>This is my new website.</p></i>
-<TABLE>
-<CAPTON style=color:red> student information in class 8th coder. </CAPTON>
-<TR>
-<TH> S.No. </TH><TH>Name</TH><TH>Grandes</TH>
-</TR><TR><TD>1</TD> <TD> shaurya </TD><TD>A</TD>
-</TR><TR>
-</TABLE>
 
-<style>
-#animeWorld {
-  max-width: 700px;
-  margin: 25px auto;
-  padding: 20px;
-  color: white;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top,#382078,#090d20 70%);
-  border: 1px solid #a78bfa;
-  border-radius: 24px;
-  box-shadow: 0 0 28px #7c3aed66;
-}
-#animeWorld h1 {
-  color: #c4b5fd;
-  text-shadow: 0 0 15px #a78bfa;
-}
-.aw-stats {
-  display: flex;
-  justify-content: space-around;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.aw-stat {
-  padding: 12px;
-  border-radius: 12px;
-  background: #ffffff15;
-  border: 1px solid #8b5cf6;
-}
-.aw-characters {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 10px;
-  margin: 20px 0;
-}
-.aw-character {
-  padding: 12px 5px;
-  background: #171b3b;
-  border: 1px solid #8b5cf6;
-  border-radius: 15px;
-  color: white;
-  cursor: pointer;
-}
-.aw-character.active {
-  background: #5426a0;
-  border: 2px solid #f0abfc;
-  box-shadow: 0 0 15px #a855f7;
-}
-.aw-avatar {
-  font-size: 45px;
-  display: block;
-}
-#awHero {
-  font-size: 100px;
-  margin: 15px;
-  filter: drop-shadow(0 0 20px #a78bfa);
-  animation: awFloat 2s infinite alternate;
-}
-@keyframes awFloat {
-  to {transform: translateY(-12px) scale(1.08);}
-}
-.aw-button {
-  padding: 13px 20px;
-  margin: 6px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#7c3aed,#2563eb);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-.aw-worlds {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-}
-.aw-world {
-  background: #172554;
-  border: 1px solid #38bdf8;
-  color: white;
-  padding: 13px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-#awMessage {
-  min-height: 35px;
-  color: #67e8f9;
-  padding: 10px;
-}
-#awPowerBar {
-  height: 12px;
-  background: #272044;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 12px;
-}
-#awPowerFill {
-  width: 20%;
-  height: 100%;
-  background: linear-gradient(90deg,#38bdf8,#c084fc);
-  transition: width .4s;
-}
-@media(max-width:400px) {
-  .aw-characters {grid-template-columns: repeat(3,1fr);}
-  .aw-avatar {font-size:35px;}
-}
-</style>
+<i><p>This is my new website.</p></i>
 
-<div id="animeWorld">
+<table>
+<caption>Student Information in Class 8th Coder</caption>
 
-  <p style="letter-spacing:4px;color:#c4b5fd">
-    ✦ WELCOME TO ANOTHER UNIVERSE ✦
-  </p>
+<tr>
+<th>S.No.</th>
+<th>Name</th>
+<th>Grades</th>
+</tr>
 
-  <h1>🌌 ANIME WORLD</h1>
-  <p>Choose Your Hero. Discover Your Power.</p>
+<tr>
+<td>1</td>
+<td>Shaurya</td>
+<td>A</td>
+</tr>
 
-  <div class="aw-stats">
-    <div class="aw-stat">⭐ Level<br><b id="awLevel">1</b></div>
-    <div class="aw-stat">🏆 XP<br><b id="awXP">0</b></div>
-    <div class="aw-stat">💎 Gems<br><b id="awGems">10</b></div>
-  </div>
-
-  <h3>⚔️ SELECT YOUR HERO</h3>
-
-  <div class="aw-characters">
-    <button class="aw-character active" data-index="0">
-      <span class="aw-avatar">🥷</span>Shadow
-    </button>
-    <button class="aw-character" data-index="1">
-      <span class="aw-avatar">🧙</span>Wizard
-    </button>
-    <button class="aw-character" data-index="2">
-      <span class="aw-avatar">🦸</span>Hero
-    </button>
-  </div>
-
-  <div id="awHero">🥷</div>
-  <h2 id="awName">SHADOW NINJA</h2>
-  <p id="awDescription">Master of mysterious energy.</p>
-
-  <h3>⚡ POWER ENERGY</h3>
-  <div id="awPowerBar">
-    <div id="awPowerFill"></div>
-  </div>
-  <p id="awPowerText">20% Energy</p>
-
-  <button class="aw-button" id="awActivate">
-    ✨ ACTIVATE POWER
-  </button>
-
-  <h3>🌍 EXPLORE WORLDS</h3>
-  <div class="aw-worlds">
-    <button class="aw-world" data-world="🌳 Enchanted Forest">
-      🌳 Forest
-    </button>
-    <button class="aw-world" data-world="🔥 Dragon Valley">
-      🔥 Dragon Valley
-    </button>
-    <button class="aw-world" data-world="🌌 Galaxy City">
-      🌌 Galaxy City
-    </button>
-  </div>
-
-  <h3 id="awMessage">Welcome, Hero! Choose your adventure.</h3>
-
-  <button class="aw-button" id="awQuest">
-    🎯 COMPLETE DAILY QUEST
-  </button>
-
-  <p style="font-size:11px;color:#a5b4fc">
-    ANIME WORLD • YOUR ADVENTURE BEGINS HERE
-  </p>
-</div>
-
-<script>
-(function(){
-  const heroes = [
-    {
-      name:"SHADOW NINJA",
-      emoji:"🥷",
-      description:"Master of mysterious energy."
-    },
-    {
-      name:"MAGIC WIZARD",
-      emoji:"🧙",
-      description:"Master of ancient magical powers."
-    },
-    {
-      name:"COSMIC HERO",
-      emoji:"🦸",
-      description:"Guardian of the universe."
-    }
-  ];
-
-  let selected = 0;
-  let xp = 0;
-  let gems = 10;
-  let energy = 20;
-  let questDone = false;
-
-  const hero = document.getElementById("awHero");
-  const message = document.getElementById("awMessage");
-
-  function update(){
-    document.getElementById("awLevel").textContent =
-      Math.floor(xp/100)+1;
-    document.getElementById("awXP").textContent = xp;
-    document.getElementById("awGems").textContent = gems;
-    document.getElementById("awPowerFill").style.width = energy+"%";
-    document.getElementById("awPowerText").textContent =
-      energy+"% Energy";
-  }
-
-  document.querySelectorAll("#animeWorld .aw-character")
-    .forEach(button=>{
-      button.addEventListener("click",()=>{
-        selected = Number(button.dataset.index);
-
-        document.querySelectorAll("#animeWorld .aw-character")
-          .forEach(b=>b.classList.remove("active"));
-
-        button.classList.add("active");
-
-        const h=heroes[selected];
-        hero.textContent=h.emoji;
-        document.getElementById("awName").textContent=h.name;
-        document.getElementById("awDescription").textContent=h.description;
-
-        message.textContent="✨ "+h.name+" selected!";
-      });
-    });
-
-  document.getElementById("awActivate").addEventListener("click",()=>{
-    if(energy<20){
-      message.textContent="⚡ Not enough energy! Complete a quest.";
-      return;
-    }
-
-    energy-=20;
-    xp+=10;
-    hero.animate([
-      {transform:"scale(1)",filter:"brightness(1)"},
-      {transform:"scale(1.4)",filter:"brightness(2)"},
-      {transform:"scale(1)",filter:"brightness(1)"}
-    ],{duration:700});
-
-    message.textContent="🌟 POWER ACTIVATED! +10 XP";
-    update();
-  });
-
-  document.querySelectorAll("#animeWorld .aw-world")
-    .forEach(button=>{
-      button.addEventListener("click",()=>{
-        message.textContent=
-          "🌍 Welcome to "+button.dataset.world+"!";
-        xp+=5;
-        update();
-      });
-    });
-
-  document.getElementById("awQuest").addEventListener("click",()=>{
-    if(questDone){
-      message.textContent="🏆 Today's quest is already complete!";
-      return;
-    }
-    questDone=true;
-    xp+=50;
-    gems+=5;
-    energy=Math.min(100,energy+40);
-    message.textContent="🎉 QUEST COMPLETE! +50 XP and +5 Gems!";
-    update();
-  });
-
-  update();
-})();
-</script>
+</table>
 
 </body>
 </html>
