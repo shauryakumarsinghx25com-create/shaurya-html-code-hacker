@@ -153,3 +153,97 @@ let url=URL.createObjectURL(finalBlob); let a=document.createElement('a'); a.hre
 </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAURYA // HACKER MODE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
+body{background:black;color:#00ff41;overflow-x:hidden}
+canvas{position:fixed;top:0;left:0;z-index:-1;opacity:.25}
+.top{border-bottom:2px solid #00ff41;padding:12px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.8)}
+.top b{font-size:20px;letter-spacing:2px;text-shadow:0 0 10px #00ff41}
+.top span{border:1px solid #00ff41;padding:5px 10px;font-size:11px}
+.box{max-width:900px;margin:15px auto;padding:15px;border:1px solid #00ff41;background:rgba(0,20,0,.85);border-radius:10px;box-shadow:0 0 30px #00ff4188}
+h1{font-size:26px;text-align:center;text-shadow:0 0 15px #00ff41}
+.terminal{background:#000;border:1px solid #00ff41;padding:12px;height:150px;overflow:hidden;font-size:13px;line-height:1.5;margin:15px 0}
+.timer{text-align:center;font-size:42px;font-weight:900}
+video{width:100%;height:230px;background:#000;border:2px solid #00ff41;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+input,select{width:100%;padding:12px;background:black;color:#00ff41;border:1px solid #00ff41;border-radius:8px;outline:none}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+button{padding:14px;border:1px solid #00ff41;background:black;color:#00ff41;font-weight:900;cursor:pointer;border-radius:8px}
+button:hover{background:#00ff41;color:black;box-shadow:0 0 20px #00ff41}
+.start{border-color:#00ff41}.stop{border-color:red;color:red}.down{border-color:#00c6ff;color:#00c6ff}
+.status{text-align:center;margin-top:10px;border:1px dashed #00ff41;padding:10px}
+.footer{text-align:center;font-size:11px;opacity:.6;padding:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.btns{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="top"><b>👾 SHAURYA_X // HACKER MODE</b><span>● ACCESS: GRANTED</span></div>
+
+<div class="box">
+<h1>[ SYSTEM ONLINE ]</h1>
+<p style="text-align:center;font-size:13px">> Welcome Agent Shaurya... All Systems Ready...</p>
+
+<div class="terminal" id="term">> Initializing SHAURYA PRO SYSTEM...<br>> Loading modules... OK<br>> Camera... OK<br>> Screen... OK<br>> Mic... OK<br>> Status: READY FOR RECORDING<br></div>
+
+<div class="timer" id="timer">00:00:00</div>
+<div class="status" id="status">🟢 WAITING FOR COMMAND...</div>
+
+<div class="grid">
+<div><video id="screenVideo" autoplay muted playsinline></video><p>🖥️ SCREEN_FEED.exe</p></div>
+<div><video id="camVideo" autoplay muted playsinline></video><p>😎 CAM_FEED.exe</p></div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<input id="brand" value="SHAURYA_X" placeholder="Enter Codename">
+<select><option>MODE: STEALTH RECORD</option><option>MODE: GHOST PROTOCOL</option><option>MODE: DARK WEB STUDIO</option></select>
+</div>
+
+<div class="btns">
+<button class="start" onclick="startAll()">▶ EXECUTE REC</button>
+<button class="stop" onclick="stopAll()">■ TERMINATE</button>
+<button class="down" onclick="downloadVideo()">⬇ EXTRACT FILE</button>
+</div>
+<p style="text-align:center;font-size:12px;margin-top:10px">⚠️ THIS IS ONLY A THEME - REAL HACKING NAHI HAI, SIRF LOOK HAI</p>
+</div>
+<div class="footer">SHAURYA_X © 2026 | HACKER THEME | 100% SAFE - SIRF TERA APNA RECORD HOGA</div>
+
+<script>
+// MATRIX EFFECT
+let c=document.getElementById('matrix'), ctx=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+let chars="01SHAURYA0101<>#$%&*"; let drops=Array(Math.floor(c.width/16)).fill(1);
+setInterval(()=>{ctx.fillStyle="rgba(0,0,0,0.05)"; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle="#00ff41"; ctx.font="16px monospace"; drops.forEach((y,i)=>{let t=chars[Math.floor(Math.random()*chars.length)]; ctx.fillText(t,i*16,y*16); if(y*16>c.height && Math.random()>0.975) drops[i]=0; drops[i]++;});},50);
+
+// FAKE TERMINAL TYPING
+let lines=["> Scanning system...","> Firewall bypassed [ VISUAL ONLY ]","> Connection Secure...","> Ready Boss... START dabao","> Tip: Ye sirf design hai, asli hack nahi"];
+let li=0; setInterval(()=>{let term=document.getElementById('term'); if(li<lines.length){term.innerHTML+=lines[li]+"<br>"; li++; term.scrollTop=term.scrollHeight;}},2000);
+
+// RECORDER - SAME SAFE WALA
+let recorder,chunks=[],sec=0,timerInt,screenStream,camStream,finalBlob;
+function fmt(s){let h=Math.floor(s/3600).toString().padStart(2,'0'),m=Math.floor(s%3600/60).toString().padStart(2,'0'),ss=(s%60).toString().padStart(2,'0');return h+":"+m+":"+ss;}
+async function startAll(){
+try{
+screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+document.getElementById('screenVideo').srcObject=screenStream;
+try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('camVideo').srcObject=camStream;}catch(e){}
+chunks=[]; sec=0; recorder=new MediaRecorder(screenStream);
+recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
+recorder.onstop=()=>{finalBlob=new Blob(chunks,{type:'video/webm'}); document.getElementById('status').innerText="✅ MISSION COMPLETE - Ab EXTRACT Dabao";};
+recorder.start(); clearInterval(timerInt); timerInt=setInterval(()=>{sec++; document.getElementById('timer').innerText=fmt(sec)},1000);
+document.getElementById('status').innerText="🔴 RECORDING ACTIVE - "+document.getElementById('brand').value;
+document.getElementById('term').innerHTML+="> 🔴 RECORDING STARTED...<br>";
+}catch(e){alert("Bhai ALLOW dabana padega!");}
+}
+function stopAll(){if(recorder)recorder.stop(); if(screenStream)screenStream.getTracks().forEach(t=>t.stop()); if(camStream)camStream.getTracks().forEach(t=>t.stop()); clearInterval(timerInt);}
+function downloadVideo(){if(!finalBlob){alert("Pehle Record Karo!");return;} let url=URL.createObjectURL(finalBlob); let a=document.createElement('a'); a.href=url; a.download=document.getElementById('brand').value+"-hack-mode.webm"; a.click();}
+</script>
+</body>
+</html>
