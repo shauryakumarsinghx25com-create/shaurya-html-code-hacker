@@ -233,5 +233,26 @@ document.getElementById('term').innerHTML+="> 🔴 RECORDING STARTED...<br>";
 function stopAll(){if(recorder)recorder.stop(); if(screenStream)screenStream.getTracks().forEach(t=>t.stop()); if(camStream)camStream.getTracks().forEach(t=>t.stop()); clearInterval(timerInt);}
 function downloadVideo(){if(!finalBlob){alert("Pehle Record Karo!");return;} let url=URL.createObjectURL(finalBlob); let a=document.createElement('a'); a.href=url; a.download=document.getElementById('brand').value+"-hack-mode.webm"; a.click();}
 </script>
+<section id="second-page">
+
+    <h1>WELCOME TO SECOND PAGE</h1>
+
+    <p>This is my second section.</p>
+
+</section>
+
+<style>
+#second-page {
+    min-height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+</style>
 </body>
 </html>
