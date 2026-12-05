@@ -1,241 +1,870 @@
+
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHAURYA PRO STUDIO - Ultimate Business Recorder coder in html hyper text markup launguag in hacker.</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080d1c">
+<title>SHAURYA TECHNOLOGIES | Digital Innovation</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-:root{--bg:#07070f;--card:#14141f;--border:#2b2b3d;--text:white;--muted:#9a9ab0}
-body.light{--bg:#f2f2f7;--card:white;--border:#ddd;--text:#111;--muted:#666}
-body{background:var(--bg);color:var(--text);transition:.3s}
-.header{background:linear-gradient(90deg,#ff0055,#7b00ff,#00c6ff);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-img{width:46px;height:46px;background:black;color:#ffd700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border:2px solid gold}
-.logo b{font-size:20px;line-height:1}
-.logo small{font-size:11px;letter-spacing:2px;color:#ffe9a8}
-.badge{background:black;color:#00ff88;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
-.container{max-width:1050px;margin:auto;padding:16px}
-.hero{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 15px 50px rgba(0,0,0,.4)}
-.hero-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.hero h1{font-size:30px;font-weight:900}
-.hero h1 span{background:linear-gradient(90deg,#ff0055,#00c6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:var(--muted);font-size:14px;margin-top:5px}
-.theme{padding:9px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer}
-.timer-box{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0}
-.timer{font-size:48px;font-weight:900;color:#00e676;letter-spacing:2px}
-.live{display:none;background:#ff2d55;color:white;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.3}}
-.status{text-align:center;background:var(--bg);border:1px dashed #555;padding:11px;border-radius:12px;font-size:14px}
-.videos{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:16px}
-.video-card{position:relative;background:black;border-radius:16px;overflow:hidden;border:2px solid #333}
-.video-card video{width:100%;height:260px;object-fit:cover;display:block}
-.video-card label{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.7);padding:5px 10px;border-radius:20px;font-size:12px}
-.watermark{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.7);color:#ffd700;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:16px}
-.controls input,.controls select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none}
-.btn{padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
-.btn-start{background:#00e676;color:#000}
-.btn-pause{background:#ffab00;color:#000}
-.btn-stop{background:#ff2d55;color:white}
-.btn-down{background:#00c6ff;color:#000}
-.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
-.feat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
-.feat b{font-size:15px}
-.feat p{font-size:13px;color:var(--muted);margin-top:4px}
-.history{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:16px}
-.history a{display:block;margin-top:8px;color:#00c6ff;font-weight:700;text-decoration:none}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:700px){.videos{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr}.timer{font-size:36px}.hero h1{font-size:24px}}
+:root {
+    --bg: #080d1c;
+    --panel: #101a30;
+    --text: #f4f7ff;
+    --muted: #a5b4cc;
+    --blue: #38bdf8;
+    --purple: #8b5cf6;
+    --border: rgba(255,255,255,.10);
+}
+
+.light {
+    --bg: #f3f6fc;
+    --panel: #ffffff;
+    --text: #101827;
+    --muted: #526078;
+    --border: rgba(0,0,0,.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: .3s;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn, .menu-btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 80% 30%, rgba(56,189,248,.17), transparent 35%),
+      radial-gradient(circle at 20% 80%, rgba(139,92,246,.13), transparent 35%);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 45px;
+    align-items: center;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--blue);
+    border: 1px solid rgba(56,189,248,.35);
+    background: rgba(56,189,248,.08);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.08;
+    margin-bottom: 22px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 540px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 14px 22px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: #07111e;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.btn-secondary {
+    background: var(--panel);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(56,189,248,.16);
+}
+
+/* HERO VISUAL */
+
+.visual {
+    background: linear-gradient(145deg, var(--panel), rgba(56,189,248,.08));
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    transform: rotate(1deg);
+}
+
+.visual-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.visual h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.visual p {
+    font-size: 13px;
+}
+
+.code-line {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+    margin-top: 12px;
+    color: var(--blue);
+    font-size: 12px;
+}
+
+.visual-bottom {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.mini-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.mini-card strong {
+    display: block;
+    font-size: 21px;
+    color: var(--blue);
+}
+
+.mini-card small {
+    color: var(--muted);
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 90px 0;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-head h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 14px;
+}
+
+.section-head p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 17px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: rgba(56,189,248,.12);
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    margin-bottom: 13px;
+    font-size: 19px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--panel);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-box {
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(56,189,248,.18), transparent 55%),
+      var(--bg);
+}
+
+.about-box h3 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-box p, .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.about-text h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.stat {
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    color: var(--blue);
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+/* PROJECTS */
+
+.project {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #13294b, #18203a);
+}
+
+.project:nth-child(2) {
+    background: linear-gradient(135deg, #30205a, #16213c);
+}
+
+.project:nth-child(3) {
+    background: linear-gradient(135deg, #123b42, #17243b);
+}
+
+.project span {
+    font-size: 30px;
+}
+
+.project p {
+    color: #d2ddf0;
+}
+
+/* CONTACT */
+
+.contact-wrap {
+    max-width: 650px;
+    margin: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.contact-wrap input,
+.contact-wrap textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+.contact-wrap input:focus,
+.contact-wrap textarea:focus {
+    border-color: var(--blue);
+}
+
+.contact-wrap textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-wrap button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    text-align: center;
+    color: var(--muted);
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--blue);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .visual {
+        transform: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div class="header">
-<div class="logo">
-<div class="logo-img">S</div>
-<div><b>SHAURYA PRO STUDIO</b><br><small>PREMIUM BUSINESS TOOL</small></div>
-</div>
-<div class="badge">● VERIFIED • PRO</div>
-</div>
+<nav>
+<div class="container nav-inner">
 
+    <a href="#home" class="logo">
+        SHAURYA<span>.</span>TECH
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-btn" onclick="toggleTheme()">☀️</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+</div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-content">
+
+    <div class="reveal">
+        <span class="tag">✦ DIGITAL INNOVATION STUDIO</span>
+
+        <h1>
+            Building The
+            <span class="gradient">Digital Future.</span>
+        </h1>
+
+        <p>
+            Welcome to Shaurya Technologies.
+            We explore modern technology, creative web
+            experiences and innovative digital solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#services" class="btn btn-primary">
+                Explore Services →
+            </a>
+
+            <a href="#about" class="btn btn-secondary">
+                Discover More
+            </a>
+        </div>
+    </div>
+
+    <div class="visual reveal">
+        <div class="visual-top">
+            <span>TECHNOLOGY DASHBOARD</span>
+            <span>● ONLINE</span>
+        </div>
+
+        <h2>Innovation Starts Here.</h2>
+        <p>Designing ideas into digital experiences.</p>
+
+        <div class="code-line">
+            &lt;html&gt; Build Your Future &lt;/html&gt;
+        </div>
+
+        <div class="code-line">
+            const future = "Unlimited Possibilities";
+        </div>
+
+        <div class="visual-bottom">
+            <div class="mini-card">
+                <strong>01</strong>
+                <small>Think</small>
+            </div>
+            <div class="mini-card">
+                <strong>02</strong>
+                <small>Create</small>
+            </div>
+            <div class="mini-card">
+                <strong>03</strong>
+                <small>Innovate</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
 <div class="container">
-<div class="hero">
-<div class="hero-top">
-<div><h1>🎥 Ultimate <span>Stream Recorder</span></h1><p>Screen + Face + Mic + Branding • 100% Private • No Watermark Problem</p></div>
-<button class="theme" onclick="toggleTheme()">🌙 / ☀️ Theme Badlo</button>
-</div>
 
-<div class="timer-box"><div class="timer" id="timer">00:00:00</div><div class="live" id="liveDot">● LIVE REC</div></div>
-<div class="status" id="status">🟡 Ready Hai Bhai - START Dabao, Sab Automatic Hoga</div>
+    <div class="section-head reveal">
+        <span class="tag">WHAT WE EXPLORE</span>
+        <h2>Our <span class="gradient">Services</span></h2>
+        <p>Creative technology and modern digital solutions.</p>
+    </div>
 
-<div class="videos">
-<div class="video-card"><label>🖥️ SCREEN</label><video id="screenVideo" autoplay muted playsinline></video><div class="watermark" id="wm1">SHAURYA PRO</div></div>
-<div class="video-card"><label>😎 YOUR CAMERA</label><video id="camVideo" autoplay muted playsinline></video><div class="watermark" id="wm2">SHAURYA PRO</div></div>
-</div>
+    <div class="cards">
 
-<div class="controls">
-<input id="brand" value="SHAURYA PRO" placeholder="Apna Business Naam">
-<select id="quality"><option value="1080">Quality: 1080p Full HD</option><option value="720">Quality: 720p HD</option><option value="480">Quality: 480p Low</option></select>
-<select id="micMode"><option value="both">Audio: Mic + System</option><option value="mic">Audio: Sirf Mic</option><option value="system">Audio: Sirf System</option><option value="none">Audio: No Audio</option></select>
-<select id="camMode"><option value="on">Camera: ON</option><option value="off">Camera: OFF</option></select>
-</div>
+        <div class="card reveal">
+            <div class="card-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Modern, responsive and interactive website experiences using web technologies.</p>
+        </div>
 
-<div class="controls" style="grid-template-columns:1fr 1fr 1fr 1fr;margin-top:12px">
-<button class="btn btn-start" onclick="startAll()">▶ START</button>
-<button class="btn btn-pause" onclick="pauseResume()" id="pauseBtn">⏸ PAUSE</button>
-<button class="btn btn-stop" onclick="stopAll()">■ STOP</button>
-<button class="btn btn-down" onclick="downloadVideo()">⬇ DOWNLOAD</button>
-</div>
+        <div class="card reveal">
+            <div class="card-icon">🎨</div>
+            <h3>UI / UX Design</h3>
+            <p>Clean layouts, beautiful interfaces and user-friendly digital experiences.</p>
+        </div>
 
-<div style="text-align:center;margin-top:12px;font-size:13px;color:var(--muted)">✅ Auto Save • ✅ Pause / Resume • ✅ Branding Watermark • ✅ Phone Me Hi Save Hoga</div>
-</div>
+        <div class="card reveal">
+            <div class="card-icon">⚡</div>
+            <h3>Digital Innovation</h3>
+            <p>Exploring new ideas and creative solutions through technology and coding.</p>
+        </div>
 
-<div class="features">
-<div class="feat"><b>🎬 1. Screen Record</b><p>Puri screen, koi bhi app, YouTube, Game sab record hoga.</p></div>
-<div class="feat"><b>😎 2. Face Camera</b><p>Tera face saath me record hoga, jaise YouTuber karte hai.</p></div>
-<div class="feat"><b>🎙️ 3. Mic + Sound</b><p>Teri awaaz + phone ki awaaz dono saaf aayegi.</p></div>
-<div class="feat"><b>⏸️ 4. Pause / Resume</b><p>Beech me rok sakta hai, fir wahi se chalu.</p></div>
-<div class="feat"><b>⏱️ 5. Live Timer</b><p>Kitne minute record hua, live dikhega.</p></div>
-<div class="feat"><b>👑 6. Business Branding</b><p>Tera naam video pe likha aayega, bada lagega.</p></div>
-</div>
+        <div class="card reveal">
+            <div class="card-icon">💻</div>
+            <h3>Web Applications</h3>
+            <p>Interactive browser-based tools and useful digital applications.</p>
+        </div>
 
-<div class="history"><b>📁 Teri Recordings</b><div id="list"><p style="color:var(--muted);font-size:13px;margin-top:6px">Abhi koi recording nahi hai. Record karo, yaha list aa jayegi.</p></div></div>
+        <div class="card reveal">
+            <div class="card-icon">🔒</div>
+            <h3>Security Awareness</h3>
+            <p>Learning responsible coding practices and basic website security.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-icon">📱</div>
+            <h3>Responsive Design</h3>
+            <p>Interfaces designed to work smoothly across mobile, tablet and desktop.</p>
+        </div>
+
+    </div>
 </div>
-<div class="footer">© 2026 SHAURYA PRO STUDIO • Made For Big Business • Developer: Shaurya • 100% Safe & Private</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+<div class="container about-grid">
+
+    <div class="about-box reveal">
+        <span class="tag">OUR VISION</span>
+        <h3>Ideas Into Reality.</h3>
+        <p>
+            Technology is more than code.
+            It is creativity, learning and the courage
+            to build something new.
+        </p>
+    </div>
+
+    <div class="about-text reveal">
+        <span class="tag">ABOUT US</span>
+        <h2>Driven By <span class="gradient">Innovation.</span></h2>
+        <p>
+            Shaurya Technologies is an independent
+            digital learning and creative technology
+            project focused on web development,
+            design and exploring the future of technology.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <strong>∞</strong>
+                <small>Ideas to Explore</small>
+            </div>
+            <div class="stat">
+                <strong>24/7</strong>
+                <small>Learning Mindset</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <div class="section-head reveal">
+        <span class="tag">OUR WORK</span>
+        <h2>Featured <span class="gradient">Projects</span></h2>
+        <p>A showcase of ideas, experiments and digital creations.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card project reveal">
+            <span>⌨️</span>
+            <div>
+                <h3>HTML Playground</h3>
+                <p>A space for experimenting with web code.</p>
+            </div>
+        </div>
+
+        <div class="card project reveal">
+            <span>🚀</span>
+            <div>
+                <h3>Creative Web Lab</h3>
+                <p>Exploring interactive web experiences.</p>
+            </div>
+        </div>
+
+        <div class="card project reveal">
+            <span>💡</span>
+            <div>
+                <h3>Digital Experiments</h3>
+                <p>Turning creative concepts into prototypes.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="section-head reveal">
+        <span class="tag">GET IN TOUCH</span>
+        <h2>Let's <span class="gradient">Connect.</span></h2>
+        <p>Have an idea? Write a message below.</p>
+    </div>
+
+    <form class="contact-wrap reveal" onsubmit="sendMessage(event)">
+
+        <input id="name" type="text"
+        placeholder="Your Name" required>
+
+        <input id="email" type="email"
+        placeholder="Your Email" required>
+
+        <textarea id="message"
+        placeholder="Write your message..." required></textarea>
+
+        <button class="btn btn-primary" type="submit">
+            Send Message →
+        </button>
+
+        <p id="formStatus" style="margin-top:15px;color:var(--blue);font-size:13px;"></p>
+
+    </form>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <h2><strong>SHAURYA TECHNOLOGIES</strong></h2>
+    <p>Think. Create. Innovate.</p>
+    <p>© <span id="year"></span> Shaurya Technologies. Personal project.</p>
+</div>
+</footer>
 
 <script>
-let recorder=null, chunks=[], sec=0, timerInt=null, isPaused=false, screenStream=null, camStream=null, finalBlob=null, count=0;
-function fmt(s){let h=Math.floor(s/3600).toString().padStart(2,'0'), m=Math.floor(s%3600/60).toString().padStart(2,'0'), ss=(s%60).toString().padStart(2,'0'); return h+":"+m+":"+ss;}
-function toggleTheme(){document.body.classList.toggle('light')}
-document.getElementById('brand').addEventListener('input',e=>{document.getElementById('wm1').innerText=e.target.value; document.getElementById('wm2').innerText=e.target.value;});
-async function startAll(){
-try{
-let brand=document.getElementById('brand').value||"SHAURYA PRO";
-screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
-document.getElementById('screenVideo').srcObject=screenStream;
-if(document.getElementById('camMode').value==="on"){
-try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:document.getElementById('micMode').value!=="system"}); document.getElementById('camVideo').srcObject=camStream;}catch(e){}
+
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("navLinks")
+    .classList.toggle("active");
 }
-chunks=[]; sec=0; isPaused=false; document.getElementById('pauseBtn').innerText="⏸ PAUSE";
-recorder=new MediaRecorder(screenStream);
-recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
-recorder.onstop=()=>{
-finalBlob=new Blob(chunks,{type:'video/webm'}); count++;
-let url=URL.createObjectURL(finalBlob);
-let div=document.getElementById('list'); if(count===1) div.innerHTML="";
-div.innerHTML+=`<a href="${url}" download="${brand}-recording-${count}.webm">📹 ${brand} Recording ${count} - DOWNLOAD KARO ⬇</a>`;
-document.getElementById('status').innerText="✅ Ho Gaya Bhai! Neeche Se Download Kar Lo - "+brand;
-document.getElementById('liveDot').style.display="none";
-};
-recorder.start();
-clearInterval(timerInt); timerInt=setInterval(()=>{sec++; document.getElementById('timer').innerText=fmt(sec)},1000);
-document.getElementById('status').innerText="🔴 LIVE RECORDING - "+brand+" | Pause Bhi Kar Sakte Ho";
-document.getElementById('liveDot').style.display="block";
-}catch(err){alert("Bhai, jab puche to ALLOW dabana hai! Tabhi chalega.");}
+
+// CLOSE MENU AFTER CLICK
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks")
+        .classList.remove("active");
+    });
+});
+
+// DARK / LIGHT MODE
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const light = document.body.classList.contains("light");
+
+    document.querySelector(".theme-btn").textContent =
+    light ? "🌙" : "☀️";
+
+    document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", light ? "#f3f6fc" : "#080d1c");
 }
-function pauseResume(){
-if(!recorder) return;
-if(!isPaused){recorder.pause(); clearInterval(timerInt); isPaused=true; document.getElementById('pauseBtn').innerText="▶ RESUME"; document.getElementById('status').innerText="⏸️ Pause Hai - Resume Dabao";}
-else{recorder.resume(); timerInt=setInterval(()=>{sec++; document.getElementById('timer').innerText=fmt(sec)},1000); isPaused=false; document.getElementById('pauseBtn').innerText="⏸ PAUSE"; document.getElementById('status').innerText="🔴 Fir Se Recording Chalu Hai";}
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// YEAR
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+// CONTACT FORM
+function sendMessage(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const subject = encodeURIComponent("Website message from " + name);
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    document.getElementById("formStatus").textContent =
+    "Opening your email app...";
+
+    window.location.href =
+    "mailto:?subject=" + subject + "&body=" + body;
 }
-function stopAll(){
-if(recorder && recorder.state!=="inactive") recorder.stop();
-if(screenStream) screenStream.getTracks().forEach(t=>t.stop());
-if(camStream) camStream.getTracks().forEach(t=>t.stop());
-clearInterval(timerInt);
-}
-function downloadVideo(){
-if(!finalBlob){alert("Pehle Record Karo Bhai!"); return;}
-let url=URL.createObjectURL(finalBlob); let a=document.createElement('a'); a.href=url; a.download=(document.getElementById('brand').value||"SHAURYA")+"-recording.webm"; a.click();
-}
+
 </script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
-body{background:black;color:#00ff41;overflow-x:hidden}
-canvas{position:fixed;top:0;left:0;z-index:-1;opacity:.25}
-.top{border-bottom:2px solid #00ff41;padding:12px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.8)}
-.top b{font-size:20px;letter-spacing:2px;text-shadow:0 0 10px #00ff41}
-.top span{border:1px solid #00ff41;padding:5px 10px;font-size:11px}
-.box{max-width:900px;margin:15px auto;padding:15px;border:1px solid #00ff41;background:rgba(0,20,0,.85);border-radius:10px;box-shadow:0 0 30px #00ff4188}
-h1{font-size:26px;text-align:center;text-shadow:0 0 15px #00ff41}
-.terminal{background:#000;border:1px solid #00ff41;padding:12px;height:150px;overflow:hidden;font-size:13px;line-height:1.5;margin:15px 0}
-.timer{text-align:center;font-size:42px;font-weight:900}
-video{width:100%;height:230px;background:#000;border:2px solid #00ff41;border-radius:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-input,select{width:100%;padding:12px;background:black;color:#00ff41;border:1px solid #00ff41;border-radius:8px;outline:none}
-.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-button{padding:14px;border:1px solid #00ff41;background:black;color:#00ff41;font-weight:900;cursor:pointer;border-radius:8px}
-button:hover{background:#00ff41;color:black;box-shadow:0 0 20px #00ff41}
-.start{border-color:#00ff41}.stop{border-color:red;color:red}.down{border-color:#00c6ff;color:#00c6ff}
-.status{text-align:center;margin-top:10px;border:1px dashed #00ff41;padding:10px}
-.footer{text-align:center;font-size:11px;opacity:.6;padding:15px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.btns{grid-template-columns:1fr}}>
-<canvas id="matrix"></canvas>
 
-<div class="top"><b>👾 SHAURYA_X // HACKER MODE</b><span>● ACCESS: GRANTED</span></div>
-
-<div class="box">
-<h1>[ SYSTEM ONLINE ]</h1>
-<p style="text-align:center;font-size:13px">> Welcome Agent Shaurya... All Systems Ready...</p>
-
-<div class="terminal" id="term">> Initializing SHAURYA PRO SYSTEM...<br>> Loading modules... OK<br>> Camera... OK<br>> Screen... OK<br>> Mic... OK<br>> Status: READY FOR RECORDING<br></div>
-
-<div class="timer" id="timer">00:00:00</div>
-<div class="status" id="status">🟢 WAITING FOR COMMAND...</div>
-
-<div class="grid">
-<div><video id="screenVideo" autoplay muted playsinline></video><p>🖥️ SCREEN_FEED.exe</p></div>
-<div><video id="camVideo" autoplay muted playsinline></video><p>😎 CAM_FEED.exe</p></div>
-</div>
-
-<div class="grid" style="margin-top:14px">
-<input id="brand" value="SHAURYA_X" placeholder="Enter Codename">
-<select><option>MODE: STEALTH RECORD</option><option>MODE: GHOST PROTOCOL</option><option>MODE: DARK WEB STUDIO</option></select>
-</div>
-
-<div class="btns">
-<button class="start" onclick="startAll()">▶ EXECUTE REC</button>
-<button class="stop" onclick="stopAll()">■ TERMINATE</button>
-<button class="down" onclick="downloadVideo()">⬇ EXTRACT FILE</button>
-</div>
-<p style="text-align:center;font-size:12px;margin-top:10px">⚠️ THIS IS ONLY A THEME - REAL HACKING NAHI HAI, SIRF LOOK HAI</p>
-</div>
-<div class="footer">SHAURYA_X © 2026 | HACKER THEME | 100% SAFE - SIRF TERA APNA RECORD HOGA</div>
-</script>
-<script>
-// MATRIX EFFECT
-let c=document.getElementById('matrix'), ctx=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
-let chars="01SHAURYA0101<>#$%&*"; let drops=Array(Math.floor(c.width/16)).fill(1);
-setInterval(()=>{ctx.fillStyle="rgba(0,0,0,0.05)"; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle="#00ff41"; ctx.font="16px monospace"; drops.forEach((y,i)=>{let t=chars[Math.floor(Math.random()*chars.length)]; ctx.fillText(t,i*16,y*16); if(y*16>c.height && Math.random()>0.975) drops[i]=0; drops[i]++;});},50);
-
-// FAKE TERMINAL TYPING
-let lines=["> Scanning system...","> Firewall bypassed [ VISUAL ONLY ]","> Connection Secure...","> Ready Boss... START dabao","> Tip: Ye sirf design hai, asli hack nahi"];
-let li=0; setInterval(()=>{let term=document.getElementById('term'); if(li<lines.length){term.innerHTML+=lines[li]+"<br>"; li++; term.scrollTop=term.scrollHeight;}},2000);
-
-// RECORDER - SAME SAFE WALA
-let recorder,chunks=[],sec=0,timerInt,screenStream,camStream,finalBlob;
-function fmt(s){let h=Math.floor(s/3600).toString().padStart(2,'0'),m=Math.floor(s%3600/60).toString().padStart(2,'0'),ss=(s%60).toString().padStart(2,'0');return h+":"+m+":"+ss;}
-async function startAll(){
-try{
-screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
-document.getElementById('screenVideo').srcObject=screenStream;
-try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('camVideo').srcObject=camStream;}catch(e){}
-chunks=[]; sec=0; recorder=new MediaRecorder(screenStream);
-recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
-recorder.onstop=()=>{finalBlob=new Blob(chunks,{type:'video/webm'}); document.getElementById('status').innerText="✅ MISSION COMPLETE - Ab EXTRACT Dabao";};
-recorder.start(); clearInterval(timerInt); timerInt=setInterval(()=>{sec++; document.getElementById('timer').innerText=fmt(sec)},1000);
-document.getElementById('status').innerText="🔴 RECORDING ACTIVE - "+document.getElementById('brand').value;
-document.getElementById('term').innerHTML+="> 🔴 RECORDING STARTED...<br>";
-}catch(e){alert("Bhai ALLOW dabana padega!");}
-}
-function stopAll(){if(recorder)recorder.stop(); if(screenStream)screenStream.getTracks().forEach(t=>t.stop()); if(camStream)camStream.getTracks().forEach(t=>t.stop()); clearInterval(timerInt);}
-function downloadVideo(){if(!finalBlob){alert("Pehle Record Karo!");return;} let url=URL.createObjectURL(finalBlob); let a=document.createElement('a'); a.href=url; a.download=document.getElementById('brand').value+"-hack-mode.webm"; a.click();}
-</script>
-<div style="background:#16a34a;color:white;padding:20px;text-align:center;">
-    <h2>AUTO UPDATE TEST ✅</h2>
-    <p>My Website Is Updating Successfully!</p>
-</div>
 </body>
 </html>
+
+
+
+
