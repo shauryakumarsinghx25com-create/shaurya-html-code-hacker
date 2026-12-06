@@ -893,6 +893,88 @@ function sendMessage(event) {
     Test Now
   </button>
 </div>
+
+
+<!-- SHAURYA FUTURE DASHBOARD -->
+<div id="shaurya-dashboard" style="
+  margin:25px auto;
+  padding:25px;
+  max-width:1100px;
+  border:1px solid #00eaff66;
+  border-radius:22px;
+  background:linear-gradient(135deg,#071426,#15103a,#061b2d);
+  color:white;
+  font-family:Arial,sans-serif;
+  box-shadow:0 0 30px #00d9ff22;
+  text-align:center;
+">
+  <div style="color:#00f5ff;font-size:13px;letter-spacing:4px">
+    ✦ SHAURYA CORE SYSTEM ✦
+  </div>
+
+  <h1 style="font-size:clamp(28px,6vw,48px);margin:20px 0">
+    FUTURE IS <span style="color:#00eaff">NOW</span>
+  </h1>
+
+  <p style="color:#a9c6df">Your Personal Digital Command Center</p>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;margin:28px 0;
+  ">
+    <div style="background:#ffffff12;padding:18px;border-radius:14px">
+      <div style="font-size:25px">⚡</div>
+      <b>SYSTEM</b>
+      <p style="color:#00ff9d">ONLINE</p>
+    </div>
+
+    <div style="background:#ffffff12;padding:18px;border-radius:14px">
+      <div style="font-size:25px">🌐</div>
+      <b>NETWORK</b>
+      <p style="color:#00eaff">CONNECTED</p>
+    </div>
+
+    <div style="background:#ffffff12;padding:18px;border-radius:14px">
+      <div style="font-size:25px">🚀</div>
+      <b>VERSION</b>
+      <p style="color:#c4a5ff">CORE 2.0</p>
+    </div>
+  </div>
+
+  <div id="shaurya-clock" style="
+    font-size:clamp(28px,7vw,42px);
+    color:#00eaff;font-weight:bold;
+    margin:20px;
+  ">00:00:00</div>
+
+  <button onclick="shauryaAlert()" style="
+    padding:14px 25px;
+    background:linear-gradient(90deg,#007cf0,#00dfd8);
+    color:#001323;border:0;border-radius:12px;
+    font-weight:bold;font-size:15px;
+  ">⚡ ACTIVATE SYSTEM</button>
+
+  <p id="shaurya-message" style="color:#9db4cc;margin-top:18px">
+    SHAURYA CORE READY
+  </p>
+</div>
+
+<script>
+function updateShauryaClock(){
+  document.getElementById("shaurya-clock").textContent =
+    new Date().toLocaleTimeString();
+}
+updateShauryaClock();
+setInterval(updateShauryaClock,1000);
+
+function shauryaAlert(){
+  document.getElementById("shaurya-message").textContent =
+    "🚀 SYSTEM ACTIVATED — ALL SYSTEMS READY!";
+}
+</script>
+<!-- END SHAURYA FUTURE DASHBOARD -->
+
 </body>
 </html> 
 
